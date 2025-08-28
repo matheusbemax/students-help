@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Letrar+ — Aprender jogando</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">📘</div>
+      <div>
+        <h1>Letrar+</h1>
+        <p class="tag">Plataforma de jogos para combater o analfabetismo funcional</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <button data-target="home" class="nav-btn active">Início</button>
+      <button data-target="jogos" class="nav-btn">Jogos</button>
+      <button data-target="materiais" class="nav-btn">Materiais</button>
+      <button data-target="sobre" class="nav-btn">Sobre</button>
+    </nav>
+    <div class="actions">
+      <button id="btn-sound" title="Ativar/Desativar áudio">🔊</button>
+      <button id="btn-reset" title="Resetar progresso">♻️</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section id="home" class="page active">
+      <div class="hero card">
+        <div class="hero-left">
+          <h2>Aprenda lendo, ouvindo e jogando</h2>
+          <p>Atividades curtas e engajantes para treinar compreensão, vocabulário e escrita. Ideal para uso em escola, família ou projetos sociais.</p>
+          <div class="cta">
+            <button class="btn primary" data-target="jogos">Começar a jogar</button>
+            <button class="btn outline" id="ver-ranking">Ver ranking</button>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="card mini stats">
+            <div><strong id="score-points">0</strong><span>Pontos</span></div>
+            <div><strong id="score-wins">0</strong><span>Acertos</span></div>
+            <div><strong id="score-badges">0</strong><span>Medalhas</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="features">
+        <div class="feature card">
+          <h3>Jogos multimodais</h3>
+          <p>Sílabas, memória com imagens, caça-palavras, ditado por áudio, quiz com fases e montar frases.</p>
+        </div>
+        <div class="feature card">
+          <h3>Acessibilidade</h3>
+          <p>Leitura por voz, alto contraste e ajuste de tamanho do texto.</p>
+        </div>
+        <div class="feature card">
+          <h3>Progressão</h3>
+          <p>Pontos, medalhas e ranking local (salvo no seu navegador).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="jogos" class="page">
+      <div class="grid-2">
+        <div class="card">
+          <h3>1 • Forme a Palavra (sílabas)</h3>
+          <p class="muted">Clique nas sílabas na ordem correta.</p>
+          <div id="silabas-area" class="game-area"></div>
+          <div class="controls">
+            <button class="btn" id="silabas-start">Iniciar</button>
+            <button class="btn" id="silabas-again">Reiniciar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>2 • Jogo da Memória</h3>
+          <p class="muted">Encontre os pares. Cartas com imagens/ícones.</p>
+          <div id="memoria-area" class="game-area memoria-grid"></div>
+          <div class="controls">
+            <button class="btn" id="memoria-start">Iniciar</button>
+            <button class="btn" id="memoria-shuffle">Embaralhar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>3 • Caça-Palavras</h3>
+          <p class="muted">Arraste para marcar palavras escondidas.</p>
+          <div id="caca-area" class="game-area caca-grid"></div>
+          <div class="controls">
+            <button class="btn" id="caca-start">Iniciar</button>
+            <button class="btn" id="caca-reset">Limpar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>4 • Ditado por Áudio</h3>
+          <p class="muted">Ouça a palavra/frase e digite corretamente.</p>
+          <div class="ditado-area">
+            <div id="ditado-text" class="muted">Clique em Ouvir</div>
+            <input id="ditado-input" placeholder="Digite o que ouviu" />
+            <div class="controls">
+              <button class="btn" id="ditado-voz">🔊 Ouvir</button>
+              <button class="btn" id="ditado-check">Verificar</button>
+            </div>
+            <div id="ditado-result"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>5 • Quiz por Fases</h3>
+          <p class="muted">Responda e avance de fase com pontuação.</p>
+          <div id="quiz-area"></div>
+        </div>
+
+        <div class="card">
+          <h3>6 • Montar Frases</h3>
+          <p class="muted">Arraste palavras na ordem correta.</p>
+          <div id="frases-area" class="game-area"></div>
+          <div class="controls">
+            <button class="btn" id="frases-start">Iniciar</button>
+            <button class="btn" id="frases-check">Verificar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="materiais" class="page">
+      <div class="card">
+        <h2>Materiais de Apoio</h2>
+        <ul>
+          <li>Modelos de listas de compras, comprovantes e bilhetes.</li>
+          <li>Fichas de leitura e cartões de vocabulário.</li>
+          <li>Atividades para imprimir (sílabas, ditados, caça-palavras).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="sobre" class="page">
+      <div class="card">
+        <h2>Sobre o projeto</h2>
+        <p>O Letrar+ é uma iniciativa educativa para ajudar pessoas com dificuldades de compreensão de textos. Conteúdos concebidos para serem práticos, curtos e repetíveis.</p>
+        <p class="muted">Tecnologia: HTML, CSS e JavaScript puro. Progresso salvo localmente no navegador (localStorage).</p>
+      </div>
+    </section>
+  </main>
+
+  <aside class="floating-rank card" id="ranking">
+    <h4>🏆 Ranking local</h4>
+    <ol id="rank-list"></ol>
+    <div class="rank-actions">
+      <input id="player-name" placeholder="Seu nome" />
+      <button class="btn" id="save-score">Salvar meu score</button>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
